@@ -34,16 +34,21 @@ const CURSOR = `
   fs.mkdirSync(OUT, { recursive: true });
   const xvfb = spawn('Xvfb', [DISPLAY, '-screen', '0', '1920x1080x24', '-nolisten', 'tcp'], { stdio: 'ignore' });
   await sleep(1200);
-  const browser = await chromium.launch({
+  const prof = path.join(OUT, 'profile');
+  fs.rmSync(prof, { recursive: true, force: true });
+  fs.mkdirSync(path.join(prof, 'Default'), { recursive: true });
+  fs.writeFileSync(path.join(prof, 'Default', 'Preferences'), JSON.stringify({ translate: { enabled: false }, translate_blocked_languages: ['en', 'ru'], intl: { accept_languages: 'en-US,en' }, browser: { enable_spellchecking: false } }));
+  const ctx = await chromium.launchPersistentContext(prof, {
     headless: false,
     executablePath: `${process.env.HOME}/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`,
-    env: { ...process.env, DISPLAY },
+    env: { ...process.env, DISPLAY, LANG: 'en_US.UTF-8', LANGUAGE: 'en_US' },
+    viewport: null, locale: 'en-US', timezoneId: 'America/Toronto',
     args: ['--window-position=0,0', '--window-size=1536,864', '--force-device-scale-factor=1.25', '--kiosk', '--disable-infobars',
-      '--disable-features=Translate,TranslateUI', '--no-first-run', '--lang=en-US', '--hide-scrollbars'],
+      '--disable-features=Translate,TranslateUI', '--no-first-run', '--lang=en-US', '--hide-scrollbars', '--disable-session-crashed-bubble'],
   });
-  const ctx = await browser.newContext({ viewport: null, locale: 'en-US', timezoneId: 'America/Toronto' });
+  const browser = ctx;
   await ctx.addInitScript(CURSOR);
-  const page = await ctx.newPage();
+  const page = ctx.pages()[0] || await ctx.newPage();
   await page.goto('about:blank');
   await page.setContent('<body style="margin:0;background:#F2F4F3"></body>');
 
@@ -54,7 +59,12 @@ const CURSOR = `
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-video_size', '1920x1080', '-i', DISPLAY,
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', raw], { stdio: ['pipe', 'ignore', 'inherit'] });
   while (!fs.existsSync(raw) || fs.statSync(raw).size < 1000) await sleep(50);
+  await sleep(2500);
+  // sync flash: pure green for 600 ms, the build finds it and aligns the audio to it
+  await page.setContent('<body style="margin:0;background:#00FF00"></body>');
+  await sleep(600);
   const t0 = Date.now();
+  await page.setContent('<body style="margin:0;background:#F2F4F3"></body>');
   const scenes = [];
   const mouse = { x: 760, y: 420 };
   const move = async (x, y, ms = 700) => {
@@ -135,6 +145,7 @@ const CURSOR = `
     await moveTo('#proposal pre', 900, 0.4);
   });
   await scene('memo', async () => {
+    fetch(`${BASE}/api/analyze?address=HJDzApv7os9GhYStrgobMjzh7guweq8SMRSip9AU3Jt3&monthlyBurnUsd=50000&memo=0`).catch(() => {});
     await scrollTo('#memo', 160, 900);
     await moveTo('#grounding', 800, 0.4); await sleep(2800);
     const chips = page.locator('#memo .chip');

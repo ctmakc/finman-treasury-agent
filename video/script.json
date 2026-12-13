@@ -14,8 +14,8 @@
  },
  {
   "id": "runway",
-  "say": "This public wallet holds about five hundred and sixty-seven thousand dollars, yet only about twenty-nine thousand of it is in stablecoins. At twenty thousand dollars a month, that is one point four months of runway, against a six month floor.",
-  "sub": "This public wallet holds about $567,000, yet only about $29,000 of it is in stablecoins. At $20,000 a month, that is 1.4 months of runway, against a 6-month floor."
+  "say": "This public wallet holds more than half a million dollars, yet less than twenty-nine thousand of it is in stablecoins. At twenty thousand dollars a month, that is one point four months of runway, against a six month floor.",
+  "sub": "This public wallet holds more than half a million dollars, yet less than $29,000 of it is in stablecoins. At $20,000 a month, that is 1.4 months of runway, against a 6-month floor."
  },
  {
   "id": "checks",

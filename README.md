@@ -4,7 +4,7 @@ A treasury agent for small companies and DAOs that keep their money on Solana. P
 
 **Live app:** https://finman-treasury.mmix.biz
 **Track:** Long Tail, AI Agents with Coingecko Data
-**Demo video:** see the submission on Superteam Earn
+**Demo video (2:31):** https://youtu.be/tWX-7f5ZKjU
 
 ![Result for a public wallet](docs/screenshots/result-1440.png)
 
