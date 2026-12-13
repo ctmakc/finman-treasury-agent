@@ -150,12 +150,13 @@ function render(r) {
   $('#positions').innerHTML = `<thead><tr><th>Asset</th><th class="num">Amount</th><th class="num">Price</th><th class="num">Value</th><th class="num">Share</th><th class="num">24h</th><th class="num">Worst 30-day drop</th><th class="num">Size vs deepest pool</th><th>Security</th></tr></thead><tbody>` +
     r.positions.slice(0, 15).map((x) => {
       const sec = x.stable ? '<span class="muted">stablecoin</span>' : [x.mintAuthority && x.mintAuthority !== 'no' ? 'mint authority' : '', x.freezeAuthority && x.freezeAuthority !== 'no' ? 'freeze authority' : '', x.gtScore != null && x.gtScore < 30 ? `GT ${x.gtScore.toFixed(0)}` : ''].filter(Boolean).map((s) => `<span class="flag">${s}</span>`).join(' ') || (x.gtScore != null ? `<span class="muted">GT ${x.gtScore.toFixed(0)}</span>` : '<span class="muted">n/a</span>');
+      const holders = !x.stable && x.top10Pct != null ? ` <span class="muted">· top 10 hold ${x.top10Pct.toFixed(0)}%</span>` : '';
       return `<tr><td><span class="asset">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : '<img alt="">'}<span><b>${esc(x.symbol)}</b> <small>${short(x.mint)}</small></span></span></td>
         <td class="num">${amt(x.amount)}</td><td class="num">${usd(x.price)}</td><td class="num">${usd(x.value)}</td>
         <td class="num"><span class="share"><i class="${x.stable ? 'st' : ''}" style="width:${Math.max(2, (x.sharePct / maxShare) * 70)}px"></i>${pct(x.sharePct)}</span></td>
         <td class="num ${x.change24h < 0 ? 'neg' : 'pos'}">${x.change24h == null ? 'n/a' : pct(x.change24h)}</td>
         <td class="num">${x.drawdownPct == null ? (x.stable ? '—' : '<span class="muted">no history</span>') : pct(x.drawdownPct)}</td>
-        <td class="num">${x.poolSharePct == null ? '—' : pct(x.poolSharePct, 2)}</td><td>${sec}</td></tr>`;
+        <td class="num">${x.poolSharePct == null ? '—' : pct(x.poolSharePct, 2)}</td><td>${sec}${holders}</td></tr>`;
     }).join('') + '</tbody>';
 
   // fact sheet
