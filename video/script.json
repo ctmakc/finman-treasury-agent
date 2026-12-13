@@ -1,0 +1,52 @@
+[
+ {
+  "id": "hero",
+  "say": "Small teams that keep their treasury on Solana ask the same questions every week. How many months of payroll do the stablecoins cover? What happens after a bad month? Has one token grown too big? Finman Treasury Agent answers them from live data."
+ },
+ {
+  "id": "form",
+  "say": "Paste a wallet or a Squads vault address, set the monthly burn and your policy, and run the check. The agent only reads. It never asks for a signature and never moves funds."
+ },
+ {
+  "id": "log",
+  "say": "It reads every balance from Solana main net at a known slot, prices each token with CoinGecko's onchain prices, and pulls token security, the deepest pool and a year of price history for the largest positions.",
+  "sub": "It reads every balance from Solana mainnet at a known slot, prices each token with CoinGecko's onchain prices, and pulls token security, the deepest pool and a year of price history for the largest positions."
+ },
+ {
+  "id": "runway",
+  "say": "This public wallet holds about five hundred and sixty-seven thousand dollars, yet only about twenty-nine thousand of it is in stablecoins. At twenty thousand dollars a month, that is one point four months of runway, against a six month floor.",
+  "sub": "This public wallet holds about $567,000, yet only about $29,000 of it is in stablecoins. At $20,000 a month, that is 1.4 months of runway, against a 6-month floor."
+ },
+ {
+  "id": "checks",
+  "say": "The policy checks show why. JitoSOL is two thirds of the treasury, against a forty percent cap, and the DRIFT position is larger than its deepest pool, so it could not be sold quickly without moving the price.",
+  "sub": "The policy checks show why. JitoSOL is two thirds of the treasury, against a 40% cap, and the DRIFT position is larger than its deepest pool, so it could not be sold quickly without moving the price."
+ },
+ {
+  "id": "proposal",
+  "say": "So the agent drafts a move into U S D C. It caps the first tranche at one percent of the deepest pool, then asks Jupiter for a live quote. The quote is within a third of a percent of CoinGecko's price, so the proposal is marked ready, with a draft that signers can paste into Squads.",
+  "sub": "So the agent drafts a move into USDC. It caps the first tranche at 1% of the deepest pool, then asks Jupiter for a live quote. The quote is within a third of a percent of CoinGecko's price, so the proposal is marked ready, with a draft that signers can paste into Squads."
+ },
+ {
+  "id": "memo",
+  "say": "The memo is phrased by a language model that only sees the fact sheet. Every figure carries a reference to its source. If the model writes a single number that is not in the sheet, the draft is rejected, and a template memo is shown instead."
+ },
+ {
+  "id": "facts",
+  "say": "The fact sheet lists every figure next to the CoinGecko end point, the Solana call, or the Jupiter quote it came from.",
+  "sub": "The fact sheet lists every figure next to the CoinGecko endpoint, the Solana call, or the Jupiter quote it came from."
+ },
+ {
+  "id": "stable",
+  "say": "A second public wallet, held mostly in PayPal USD, passes every check, so the agent proposes no trade."
+ },
+ {
+  "id": "watch",
+  "say": "Any treasury can be put on watch. The agent re-checks it every thirty minutes, keeps the runway history, and logs each change in a check, with optional alerts to Telegram.",
+  "sub": "Any treasury can be put on watch. The agent re-checks it every 30 minutes, keeps the runway history, and logs each change in a check, with optional alerts to Telegram."
+ },
+ {
+  "id": "close",
+  "say": "CoinGecko data drives every number here, and Solana is where the money lives. The code is open source and runs with Node and a CoinGecko key. Finman Treasury Agent. Know your runway before your signers have to ask."
+ }
+]

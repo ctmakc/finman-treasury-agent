@@ -82,7 +82,7 @@ form input:focus { outline: 2px solid var(--money); outline-offset: 1px; border-
 .ruler .bar-s { top: 12px; background: var(--money); }
 .ruler .bar-g { top: 34px; background: repeating-linear-gradient(135deg, var(--money-soft) 0 6px, #C5E3D6 6px 12px); animation-delay: .12s; }
 .ruler .floor { position: absolute; top: 4px; bottom: 4px; width: 2px; background: var(--ink); }
-.ruler .floor span { position: absolute; top: -2px; left: 6px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.ruler .floor span { position: absolute; top: -2px; left: 6px; font-size: 11px; color: var(--ink); background: var(--surface); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
 .ruler .tick { position: absolute; bottom: 0; height: 6px; width: 1px; background: var(--line-2); }
 @keyframes grow { to { transform: scaleX(1); } }
 .ruler-legend { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); margin-top: 8px; flex-wrap: wrap; }
