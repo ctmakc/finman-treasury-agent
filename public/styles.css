@@ -33,7 +33,10 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; margin: 0; }
 .bar nav a:hover { color: var(--money-ink); }
 
 main { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
-.hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 40px; }
+.hero { display: grid; grid-template-columns: 5fr 7fr; grid-template-areas: 'h1 chart' 'copy chart'; column-gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 40px; }
+.hero-h1 { grid-area: h1; align-self: end; }
+.hero-copy { grid-area: copy; align-self: start; }
+.hero-chart { grid-area: chart; }
 .hero h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.05; max-width: 14ch; }
 .lede { color: var(--ink-2); font-size: 17px; max-width: 46ch; margin: 16px 0 24px; }
 .hero-chart { margin: 0; background: var(--rail); border-radius: 14px; padding: 18px 18px 12px; position: relative; overflow: hidden; min-height: 300px; }
@@ -168,7 +171,10 @@ td.num, th.num { text-align: right; }
 .tip code { font: 11px var(--mono); word-break: break-all; color: var(--money-glow); }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding-top: 20px; }
+  .hero { grid-template-columns: 1fr; grid-template-areas: 'h1' 'chart' 'copy'; padding: 20px 0 16px; row-gap: 16px; }
+  .hero-chart { min-height: 0; padding: 12px 12px 8px; }
+  .sec-head { margin-top: 28px; }
+  .foot { margin-top: 32px; padding-bottom: 56px; }
   .hero h1 { max-width: none; }
   .totals { grid-template-columns: repeat(2, 1fr); }
   .totals div:nth-child(2) { border-right: 0; }

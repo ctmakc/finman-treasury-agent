@@ -1,1 +1,4 @@
-[]
+[
+  {"label": "Mixed wallet", "address": "DemTRm4sQbLxMywg9XST9TMYRmXfwNH6CCfiU4xb47kR", "burn": 20000, "note": "A public mainnet wallet holding JitoSOL, DRIFT and USDC"},
+  {"label": "Stablecoin wallet", "address": "HJDzApv7os9GhYStrgobMjzh7guweq8SMRSip9AU3Jt3", "burn": 50000, "note": "A public mainnet wallet holding mostly PYUSD"}
+]
