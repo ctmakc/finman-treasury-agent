@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finman Treasury Agent — runway and risk checks for Solana treasuries</title>
+<meta name="description" content="Paste a Solana wallet or Squads vault. The agent prices every token with Coingecko, checks runway and risk against your policy, and drafts a rebalance verified against a live Jupiter quote.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geologica-latin-400_700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:title" content="Finman Treasury Agent">
+<meta property="og:description" content="Runway, concentration, liquidity and token-security checks for Solana treasuries, with every figure traced to Coingecko or Solana data.">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Finman Treasury Agent home"><img src="/icon.svg" alt="" width="28" height="28"><span>Finman <b>Treasury Agent</b></span></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#watch">On watch</a>
+    <a href="https://github.com/ctmakc/finman-treasury-agent" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Treasury agent for Solana companies</h1>
+    <p class="lede">Paste a wallet or Squads vault. The agent prices every token with Coingecko, checks runway and risk against your policy, and drafts a rebalance it has checked against a live Jupiter quote. Every figure links to its source.</p>
+    <form id="check" autocomplete="off">
+      <label class="field wide"><span>Solana wallet or Squads vault address</span>
+        <input id="address" name="address" required spellcheck="false" placeholder="e.g. 7xKX…AsU" inputmode="text"></label>
+      <div class="policy">
+        <label class="field"><span>Monthly burn, USD</span><input name="monthlyBurnUsd" type="number" min="1" step="any" value="10000"></label>
+        <label class="field"><span>Min runway, months</span><input name="minRunwayMonths" type="number" min="0" step="any" value="6"></label>
+        <label class="field"><span>Max in one asset, %</span><input name="maxSingleAssetPct" type="number" min="1" max="100" step="any" value="40"></label>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit" id="go">Run the check</button>
+        <span class="examples" id="examples"></span>
+      </div>
+      <p class="fine">Read-only. The agent never asks for a signature and never moves funds.</p>
+    </form>
+  </div>
+  <figure class="hero-chart">
+    <canvas id="solChart" width="720" height="460" aria-label="SOL price over the last 90 days from Coingecko"></canvas>
+    <figcaption><span id="solNow">SOL</span><span class="src">SOL in USD, 90 days · <a href="https://www.coingecko.com/en/coins/solana" rel="noopener">Coingecko</a></span></figcaption>
+  </figure>
+</section>
+
+<section id="progress" class="progress" hidden aria-live="polite"></section>
+<section id="error" class="error" hidden role="alert"></section>
+
+<section id="result" class="result" hidden>
+  <div class="sec-head"><h2>Agent log</h2><p id="meta" class="muted"></p></div>
+  <ol id="log" class="log"></ol>
+
+  <div class="sec-head"><h2>Runway</h2><p class="muted">Stablecoins against monthly burn, and what is left after a bad month.</p></div>
+  <div id="ruler" class="ruler"></div>
+  <dl id="totals" class="totals"></dl>
+
+  <div class="sec-head"><h2>Policy checks</h2></div>
+  <ul id="checks" class="checks"></ul>
+
+  <div class="sec-head"><h2>Proposal</h2><p class="muted">Drafted for your multisig signers. Nothing is signed.</p></div>
+  <div id="proposal" class="proposal"></div>
+
+  <div class="sec-head"><h2>Memo</h2><p id="grounding" class="muted"></p></div>
+  <div id="memo" class="memo"></div>
+
+  <div class="sec-head"><h2>Positions</h2><p class="muted">Largest first. Dust under $1 and unpriced tokens are left out.</p></div>
+  <div class="table-wrap"><table id="positions" class="positions"></table></div>
+
+  <details class="facts"><summary>Fact sheet: every figure and its source</summary><table id="facts"></table></details>
+  <p class="watch-cta"><button class="btn ghost" id="watchBtn" type="button">Keep this treasury on watch</button> <span id="watchMsg" class="muted"></span></p>
+</section>
+
+<section class="how" id="how">
+  <div class="sec-head"><h2>How the agent works</h2></div>
+  <ol class="steps">
+    <li><span><b>Observe.</b> Reads SOL and every SPL and Token-2022 balance from Solana mainnet over public RPC.</span></li>
+    <li><span><b>Price.</b> Prices each mint with Coingecko onchain token prices; stablecoins are recognised from Coingecko’s stablecoin category.</span></li>
+    <li><span><b>Assess.</b> For the largest positions it pulls token security (mint and freeze authority, GT score, holder concentration), the deepest pool, and a year of price history.</span></li>
+    <li><span><b>Decide.</b> Checks runway, a stress test (each asset repeats its worst 30-day fall of the past year), single-asset exposure and exit liquidity against your policy.</span></li>
+    <li><span><b>Verify.</b> If a rebalance is needed, it sizes the first tranche at no more than 1% of the deepest pool and asks Jupiter for a live quote. A quote more than 1% away from Coingecko’s price blocks the proposal.</span></li>
+    <li><span><b>Write.</b> A language model phrases the memo from the fact sheet only. Any figure that is not in the sheet gets the draft rejected and a template memo is shown instead.</span></li>
+  </ol>
+</section>
+
+<section class="watch" id="watch">
+  <div class="sec-head"><h2>On watch</h2><p class="muted">The agent re-checks these treasuries every 30 minutes and logs every change in a check.</p></div>
+  <div id="watchlist" class="watchlist"><p class="muted">Loading…</p></div>
+  <h3>Recent events</h3>
+  <ol id="events" class="events"></ol>
+</section>
+</main>
+
+<footer class="foot">
+  <p><a href="https://www.coingecko.com/en/api" rel="noopener">Data provided by CoinGecko</a> · Balances from Solana mainnet · Quotes from Jupiter</p>
+  <p>Built by the Finman team for Long Tail, a Solana hackathon by Coingecko API and Superteam. <a href="https://finman.money" rel="noopener">finman.money</a></p>
+</footer>
+
+<a class="sticky-cta" href="#top" id="stickyCta">Run a demo check</a>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>

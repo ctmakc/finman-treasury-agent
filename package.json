@@ -1,0 +1,13 @@
+{
+  "name": "finman-treasury-agent",
+  "version": "1.0.0",
+  "description": "Treasury agent for Solana companies: Coingecko prices, runway and risk checks, rebalance drafts verified against a live Jupiter quote.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node scripts/check.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
